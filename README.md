@@ -3,9 +3,8 @@
 ## 1. Título y Datos del Proyecto
 - **Proyecto:** FastEat — Sistema de pedidos y gestión de cafetería universitaria en tiempo real.
 - **Materia:** Tópicos Avanzados de Programación.
-- **PRD seleccionado**: PRD 4: FastEat - Pedidos Anticipados
-para Cafetería
-**Periodo escolar**: Agosto-Diciembre 2026
+- **PRD seleccionado**: PRD 4: FastEat - Pedidos Anticipados para Cafetería
+- **Periodo escolar**: Agosto-Diciembre 2026
 - **Institución:** Instituto Tecnológico de Querétaro (ITQ).
 - **Carrera:** Ingenieria en Sistemas Computacionales
 - **Autor:** Alain Lopez Becerra 
