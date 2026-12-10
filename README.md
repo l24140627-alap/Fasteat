@@ -28,7 +28,7 @@ FastEat agiliza los pedidos dentro del campus evitando filas en horas pico.
 ## 4. Demostración Visual
 - *Menú y carrito:* Muestra los platillos disponibles con precio, disponibilidad, botón `+ Agregar`, total acumulado y botones para confirmar o avanzar estatus.
 - *Validación GPS y FCM:* Valida la distancia al campus y notifica cambios en el estado de la orden.
-  *(Opcional: agrega capturas de pantalla de la app y enlázalas aquí.)*
+ 
 
 ## 5. Instrucciones de Compilación y Ejecución
 1. Clona el repositorio público desde GitHub.
