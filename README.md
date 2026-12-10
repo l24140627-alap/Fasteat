@@ -17,7 +17,7 @@ FastEat agiliza los pedidos dentro del campus evitando filas en horas pico.
 | :--- | :--- | :--- |
 | Arquitectura | MVVM (`model`, `view`, `viewmodel`, `data`) | Implementado |
 | Menú Dinámico y Órdenes | Firebase Cloud Firestore (`addSnapshotListener` y escrituras) | Implementado |
-| Imágenes de Platillos | Firebase Storage + Glide | Implementado |
+| Imágenes de Platillos y Splash | Recursos locales (`res/drawable`) + Glide | Implementado |
 | Geofencing (< 3 km) | FusedLocationProviderClient + cálculo de distancia al campus | Implementado |
 | Notificaciones Push | Firebase Cloud Messaging (`FirebaseMessagingService`) | Implementado |
 | Pruebas | JUnit 4 (`src/test/`) y Espresso (`src/androidTest/`) | Implementado |
