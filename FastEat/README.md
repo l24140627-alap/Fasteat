@@ -1,0 +1,43 @@
+# FastEat
+
+## 1. Título y Datos del Proyecto
+- **Proyecto:** FastEat — Sistema de pedidos y gestión de cafetería universitaria en tiempo real.
+- **Materia:** Tópicos Avanzados de Programación.
+- **Institución:** Instituto Tecnológico de Querétaro (ITQ).
+- **Autor:** Alain Lopez Becerra
+- **Fecha de entrega:** 11 de diciembre de 2026.
+
+## 2. Visión General y Roles
+FastEat agiliza los pedidos dentro del campus evitando filas en horas pico.
+- **Estudiante / Cliente:** Explora el menú en tiempo real, agrega platillos al carrito, valida su proximidad al campus (menos de 3 km), envía su pedido y recibe alertas cuando está listo.
+- **Personal de Cafetería:** Consulta las órdenes y actualiza su estatus (`recibido` → `preparando` → `listo` → `entregado`).
+
+## 3. Matriz de Requisitos Técnicos
+| Módulo / Requisito | Tecnología / Implementación | Estado |
+| :--- | :--- | :--- |
+| Arquitectura | MVVM (`model`, `view`, `viewmodel`, `data`) | Implementado |
+| Menú Dinámico y Órdenes | Firebase Cloud Firestore (`addSnapshotListener` y escrituras) | Implementado |
+| Imágenes de Platillos | Firebase Storage + Glide | Implementado |
+| Geofencing (< 3 km) | FusedLocationProviderClient + cálculo de distancia al campus | Implementado |
+| Notificaciones Push | Firebase Cloud Messaging (`FirebaseMessagingService`) | Implementado |
+| Pruebas | JUnit 4 (`src/test/`) y Espresso (`src/androidTest/`) | Implementado |
+
+## 4. Demostración Visual
+- *Menú y carrito:* Muestra los platillos disponibles con precio, disponibilidad, botón `+ Agregar`, total acumulado y botones para confirmar o avanzar estatus.
+- *Validación GPS y FCM:* Valida la distancia al campus y notifica cambios en el estado de la orden.
+  *(Opcional: agrega capturas de pantalla de la app y enlázalas aquí.)*
+
+## 5. Instrucciones de Compilación y Ejecución
+1. Clona el repositorio público desde GitHub.
+2. Abre el proyecto en **Android Studio** y espera la sincronización de Gradle.
+3. Coloca tu archivo `google-services.json` actualizado de Firebase en `app/google-services.json`.
+4. Conecta un dispositivo Android o inicia un emulador y presiona **Run**.
+5. El APK compilado de referencia se encuentra en `apk/app-debug.apk`.
+
+## 6. Ejecución de Pruebas
+- **Pruebas unitarias (JUnit 4):** Ejecutar `OrderLogicTest` desde Android Studio o con `./gradlew test`.
+- **Pruebas de interfaz (Espresso):** Ejecutar `MainActivityEspressoTest` con un dispositivo/emulador activo o con `./gradlew connectedDebugAndroidTest`.
+
+## 7. Cuentas de Prueba (Demo Accounts)
+- **Estudiante de prueba:** ID de demostración `alumno_demo_01` (con permisos de ubicación y notificaciones habilitados).
+- **Personal de cafetería:** Gestión de órdenes sobre la colección `ordenes` en Firestore (`recibido`, `preparando`, `listo`, `entregado`).

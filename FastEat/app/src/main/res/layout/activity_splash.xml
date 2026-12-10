@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <ImageView
+        android:id="@+id/ivLogoSplash"
+        android:layout_width="160dp"
+        android:layout_height="160dp"
+        android:contentDescription="Logo FastEat"
+        android:scaleType="fitCenter"
+        android:src="@drawable/logo_fasteat" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="FastEat"
+        android:textSize="28sp"
+        android:textStyle="bold" />
+
+</LinearLayout>

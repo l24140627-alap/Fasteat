@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "741694380805",
+    "project_id": "fasteat-99e9e",
+    "storage_bucket": "fasteat-99e9e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:741694380805:android:912c826a774f28f1ac756c",
+        "android_client_info": {
+          "package_name": "com.tuinstituto.fasteat"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDu7kSjzOf8mQ0ZhPaUvIncjkXKCjU8r5I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
