@@ -7,7 +7,7 @@
 - **Periodo escolar**: Agosto-Diciembre 2026
 - **Institución:** Instituto Tecnológico de Querétaro (ITQ).
 - **Carrera:** Ingenieria en Sistemas Computacionales
-- **Autor:** Alain Lopez Becerra 
+- **Autor:** Alain Lopez Becerra
 
 
 ## 2. Visión General y Roles
