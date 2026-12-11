@@ -5,6 +5,7 @@ import com.google.firebase.firestore.ServerTimestamp;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class Order {
     private String id;
@@ -77,5 +78,26 @@ public class Order {
 
     public void setTimestamp(Timestamp timestamp) {
         this.timestamp = timestamp;
+    }
+
+    // Resumen claro para mostrar en pantalla qué pedido es y en qué estatus va
+    public String getResumenLegible() {
+        String idCorto = (id != null && !id.trim().isEmpty())
+                ? (id.length() > 6 ? id.substring(0, 6) : id)
+                : "SIN-ID";
+        int cantidadItems = (items != null) ? items.size() : 0;
+        String estadoTexto = (estatus != null && !estatus.trim().isEmpty())
+                ? estatus
+                : "Sin estatus";
+
+        return String.format(
+                Locale.getDefault(),
+                "Pedido #%s (%d %s, $%.2f) — Estatus: %s",
+                idCorto,
+                cantidadItems,
+                cantidadItems == 1 ? "producto" : "productos",
+                total,
+                estadoTexto
+        );
     }
 }
