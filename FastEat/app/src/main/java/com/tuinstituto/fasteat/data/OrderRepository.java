@@ -9,6 +9,7 @@ import com.tuinstituto.fasteat.model.Order;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class OrderRepository {
     private static final String COLLECTION_ORDERS = "ordenes";
@@ -34,13 +35,30 @@ public class OrderRepository {
     }
 
     public void createOrder(Order order, OrderCallback callback) {
+        if (order == null) {
+            if (callback != null) {
+                callback.onError(new IllegalArgumentException("El pedido no puede ser nulo"));
+            }
+            return;
+        }
+
         DocumentReference newOrderRef = db.collection(COLLECTION_ORDERS).document();
         order.setId(newOrderRef.getId());
-        order.setEstatus("recibido");
+        if (order.getEstatus() == null || order.getEstatus().trim().isEmpty()) {
+            order.setEstatus("recibido");
+        }
 
         newOrderRef.set(order)
-                .addOnSuccessListener(unused -> callback.onSuccess(order.getId()))
-                .addOnFailureListener(callback::onError);
+                .addOnSuccessListener(unused -> {
+                    if (callback != null) {
+                        callback.onSuccess(order.getId());
+                    }
+                })
+                .addOnFailureListener(e -> {
+                    if (callback != null) {
+                        callback.onError(e);
+                    }
+                });
     }
 
     public ListenerRegistration listenOrders(OrdersListCallback callback) {
@@ -48,7 +66,9 @@ public class OrderRepository {
                 .orderBy("timestamp", Query.Direction.DESCENDING)
                 .addSnapshotListener((snapshots, error) -> {
                     if (error != null) {
-                        callback.onError(error);
+                        if (callback != null) {
+                            callback.onError(error);
+                        }
                         return;
                     }
                     List<Order> orders = new ArrayList<>();
@@ -63,15 +83,55 @@ public class OrderRepository {
                             }
                         }
                     }
-                    callback.onOrdersUpdated(orders);
+                    if (callback != null) {
+                        callback.onOrdersUpdated(orders);
+                    }
                 });
     }
 
     public void updateOrderStatus(String orderId, String newStatus, StatusUpdateCallback callback) {
+        if (orderId == null || orderId.trim().isEmpty()) {
+            if (callback != null) {
+                callback.onError(new IllegalArgumentException("El ID del pedido no es válido"));
+            }
+            return;
+        }
+
+        String statusLimpio = (newStatus != null && !newStatus.trim().isEmpty())
+                ? newStatus.trim()
+                : "en_preparacion";
+
         db.collection(COLLECTION_ORDERS)
                 .document(orderId)
-                .update("estatus", newStatus)
-                .addOnSuccessListener(unused -> callback.onStatusUpdated())
-                .addOnFailureListener(callback::onError);
+                .update("estatus", statusLimpio)
+                .addOnSuccessListener(unused -> {
+                    if (callback != null) {
+                        callback.onStatusUpdated();
+                    }
+                })
+                .addOnFailureListener(e -> {
+                    if (callback != null) {
+                        callback.onError(e);
+                    }
+                });
+    }
+
+    public static String getNextStatus(String currentStatus) {
+        String normalizado = currentStatus != null
+                ? currentStatus.trim().toLowerCase(Locale.ROOT)
+                : "";
+
+        switch (normalizado) {
+            case "recibido":
+            case "pendiente":
+                return "en_preparacion";
+            case "en_preparacion":
+            case "en preparacion":
+                return "listo";
+            case "listo":
+                return "entregado";
+            default:
+                return "en_preparacion";
+        }
     }
 }
