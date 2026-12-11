@@ -28,8 +28,10 @@ FastEat agiliza los pedidos dentro del campus evitando filas en horas pico.
 ## 4. Demostración Visual
 - *Menú y carrito:* Muestra los platillos disponibles con precio, disponibilidad, botón `+ Agregar`, total acumulado y botones para confirmar o avanzar estatus.
 - *Validación GPS y FCM:* Valida la distancia al campus y notifica cambios en el estado de la orden.
- - <img width="1080" height="2400" alt="1000250787" src="https://github.com/user-attachments/assets/56db7ba2-285c-49c0-87e3-4d6e61a7b0ea" />
- -<img width="1080" height="2400" alt="1000250788" src="https://github.com/user-attachments/assets/35230678-ef94-48ef-b6ad-6159b002f7ea" />
+ - <img width="1080" height="2308" alt="1000250787 (1)" src="https://github.com/user-attachments/assets/743a7e59-e10d-45a0-bd67-575a90ec81eb" />
+ -<img width="1080" height="2163" alt="1000250790" src="https://github.com/user-attachments/assets/39e708e5-ee8b-4706-9e98-cd106ce000c5" />
+
+
 
 
 
