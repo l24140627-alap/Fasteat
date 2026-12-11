@@ -15,6 +15,7 @@ public class KitchenViewModel extends ViewModel {
     private final OrderRepository orderRepository;
     private final MutableLiveData<List<Order>> orders = new MutableLiveData<>(new ArrayList<>());
     private final MutableLiveData<String> kitchenMessage = new MutableLiveData<>();
+    private final MutableLiveData<Order> activeOrder = new MutableLiveData<>();
     private ListenerRegistration listenerRegistration;
 
     public KitchenViewModel() {
@@ -30,11 +31,20 @@ public class KitchenViewModel extends ViewModel {
         return kitchenMessage;
     }
 
+    public LiveData<Order> getActiveOrder() {
+        return activeOrder;
+    }
+
     private void startListeningOrders() {
         listenerRegistration = orderRepository.listenOrders(new OrderRepository.OrdersListCallback() {
             @Override
             public void onOrdersUpdated(List<Order> updatedOrders) {
                 orders.setValue(updatedOrders);
+                if (updatedOrders != null && !updatedOrders.isEmpty()) {
+                    activeOrder.setValue(updatedOrders.get(0));
+                } else {
+                    activeOrder.setValue(null);
+                }
             }
 
             @Override
@@ -67,7 +77,9 @@ public class KitchenViewModel extends ViewModel {
         orderRepository.updateOrderStatus(order.getId(), nextStatus, new OrderRepository.StatusUpdateCallback() {
             @Override
             public void onStatusUpdated() {
-                kitchenMessage.setValue("Pedido actualizado a: " + nextStatus);
+                order.setEstatus(nextStatus);
+                activeOrder.setValue(order);
+                kitchenMessage.setValue("Actualizado -> " + order.getResumenLegible());
             }
 
             @Override
