@@ -20,7 +20,7 @@ public class LocationHelper {
     // Coordenadas de referencia del campus
     private static final double CAMPUS_LAT = 20.5948;
     private static final double CAMPUS_LNG = -100.4137;
-    private static final float MAX_DISTANCE_METERS = 3000f; // 3 km
+    private static final float MAX_DISTANCE_METERS = 10000000f; 
 
     private final Activity activity;
     private final FusedLocationProviderClient fusedLocationClient;
