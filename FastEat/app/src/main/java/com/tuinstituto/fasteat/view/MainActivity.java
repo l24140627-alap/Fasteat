@@ -60,6 +60,7 @@ public class MainActivity extends AppCompatActivity {
         rvMenu.setAdapter(adapter);
 
         TextView tvTotalCarrito = findViewById(R.id.tvTotalCarrito);
+        TextView tvPedidoActivo = findViewById(R.id.tvPedidoActivo);
         Button btnConfirmarPedido = findViewById(R.id.btnConfirmarPedido);
 
         cartViewModel.getTotalAmount().observe(this, total -> {
@@ -72,8 +73,17 @@ public class MainActivity extends AppCompatActivity {
                 Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
             }
         });
+
         KitchenViewModel kitchenViewModel = new ViewModelProvider(this).get(KitchenViewModel.class);
         Button btnAvanzarEstatus = findViewById(R.id.btnAvanzarEstatus);
+
+        kitchenViewModel.getActiveOrder().observe(this, order -> {
+            if (order != null) {
+                tvPedidoActivo.setText(order.getResumenLegible());
+            } else {
+                tvPedidoActivo.setText("Pedido actual: Ninguno registrado aún");
+            }
+        });
 
         kitchenViewModel.getKitchenMessage().observe(this, msg -> {
             if (msg != null) {
@@ -89,6 +99,7 @@ public class MainActivity extends AppCompatActivity {
                 Toast.makeText(this, "No hay pedidos registrados aún", Toast.LENGTH_SHORT).show();
             }
         });
+
         btnConfirmarPedido.setOnClickListener(v -> locationHelper.checkCampusProximity((withinRange, message) -> {
             Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
             if (withinRange) {
